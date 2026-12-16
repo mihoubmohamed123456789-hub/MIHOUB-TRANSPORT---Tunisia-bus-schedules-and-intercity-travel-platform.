@@ -3,94 +3,77 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MIHOUB TRANSPORT</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eef3f9;color:#172b4d}
-header{background:#07519a;color:white;text-align:center;padding:28px 15px}
-header h1{margin:0;font-size:27px}
-header p{margin:12px 0 0}
-main{max-width:650px;margin:30px auto;padding:20px}
-.card{background:white;padding:25px;border-radius:18px;box-shadow:0 5px 20px #0001}
-h2{text-align:center;color:#07519a}
-label{display:block;font-weight:bold;margin:20px 0 9px}
-select,button{width:100%;padding:16px;border-radius:10px;font-size:16px}
-select{border:1px solid #ccc;background:white}
-button{background:#087fc5;color:white;border:0;font-weight:bold;margin-top:25px}
-button:active{opacity:.8}
-#result{margin-top:22px;padding:15px;border-radius:10px;background:#eef5fc;display:none;line-height:1.8}
-footer{text-align:center;color:#778;margin:35px 0}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5f8;
+  text-align: center;
+}
+header {
+  background: #102b46;
+  color: white;
+  padding: 30px 15px;
+}
+header h1 {
+  color: #f5b82e;
+  font-size: 30px;
+}
+main {
+  padding: 35px 15px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 450px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #ccc;
+}
+button {
+  background: #f5b82e;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+footer {
+  background: #102b46;
+  color: white;
+  padding: 20px;
+}
 </style>
 </head>
 <body>
+
 <header>
 <h1>MIHOUB TRANSPORT</h1>
-<p>منصتك لاكتشاف رحلات النقل بين المدن التونسية</p>
+<p>خدمات النقل في تونس</p>
 </header>
 
 <main>
 <div class="card">
-<h2>ابحث عن رحلتك</h2>
-
-<label for="from">مدينة الانطلاق</label>
-<select id="from">
-<option value="">اختر مدينة الانطلاق</option>
-</select>
-
-<label for="to">مدينة الوصول</label>
-<select id="to">
-<option value="">اختر مدينة الوصول</option>
-</select>
-
-<button onclick="searchTrips()">ابحث عن الرحلات</button>
-
-<div id="result" aria-live="polite"></div>
+<h2>مرحبا بكم في منصتنا</h2>
+<p>نقدم لكم خدمات نقل مريحة وآمنة.</p>
+<button onclick="alert('مرحبا بك في MIHOUB TRANSPORT')">
+اطلب خدمة النقل
+</button>
 </div>
-<footer>MIHOUB TRANSPORT © 2026</footer>
+
+<div class="card">
+<h2>خدماتنا</h2>
+<p>🚗 النقل الخاص</p>
+<p>🚐 النقل الجماعي</p>
+<p>🚚 نقل البضائع</p>
+</div>
 </main>
 
-<script>
-const cities = [
-"تونس","أريانة","بن عروس","منوبة",
-"نابل","زغوان","بنزرت","باجة",
-"جندوبة","الكاف","سليانة","سوسة",
-"المنستير","المهدية","صفاقس","القيروان",
-"القصرين","سيدي بوزيد","قفصة","توزر",
-"قبلي","قابس","مدنين","تطاوين"
-];
+<footer>
+<p>MIHOUB TRANSPORT © 2026</p>
+</footer>
 
-const from = document.getElementById("from");
-const to = document.getElementById("to");
-
-cities.forEach(city => {
-  from.add(new Option(city, city));
-  to.add(new Option(city, city));
-});
-
-function searchTrips(){
-  const a = from.value;
-  const b = to.value;
-  const result = document.getElementById("result");
-
-  result.style.display = "block";
-
-  if(!a || !b){
-    result.innerHTML = "الرجاء اختيار مدينة الانطلاق والوصول.";
-    return;
-  }
-
-  if(a === b){
-    result.innerHTML = "يرجى اختيار مدينتين مختلفتين.";
-    return;
-  }
-
-  result.innerHTML =
-    "<strong>مسار الرحلة:</strong> " + a + " ← " + b +
-    "<br><br>تم تسجيل طلب البحث بنجاح." +
-    "<br>لا توجد حالياً مواعيد رسمية موثقة لهذا المسار في قاعدة بياناتنا." +
-    "<br><br>نعمل على إضافة مواعيد شركات النقل التونسية.";
-}
-</script>
 </body>
 </html>
