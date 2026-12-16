@@ -1,33 +1,31 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MIHOUB TRANSPORT</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
-header{background:#063b70;color:white;padding:25px 15px;text-align:center}
+body{margin:0;font-family:Arial,sans-serif;background:#eef3f9;color:#172b4d}
+header{background:#07519a;color:white;text-align:center;padding:28px 15px}
 header h1{margin:0;font-size:27px}
-header p{margin-bottom:0}
-main{max-width:650px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:15px;box-shadow:0 3px 12px #0001}
+header p{margin:12px 0 0}
+main{max-width:650px;margin:30px auto;padding:20px}
+.card{background:white;padding:25px;border-radius:18px;box-shadow:0 5px 20px #0001}
 h2{text-align:center;color:#07519a}
-label{display:block;margin:15px 0 7px;font-weight:bold}
-select,button{width:100%;padding:14px;border-radius:9px;font-size:16px}
-select{border:1px solid #cbd5e1;background:white}
-button{border:0;background:#0876c9;color:white;font-weight:bold;margin-top:20px}
-button:active{background:#064d85}
-#results{margin-top:20px}
-.trip{padding:15px;margin:12px 0;background:#eff6ff;border-right:4px solid #0876c9;border-radius:8px}
-footer{text-align:center;padding:20px;color:#64748b}
+label{display:block;font-weight:bold;margin:20px 0 9px}
+select,button{width:100%;padding:16px;border-radius:10px;font-size:16px}
+select{border:1px solid #ccc;background:white}
+button{background:#087fc5;color:white;border:0;font-weight:bold;margin-top:25px}
+button:active{opacity:.8}
+#result{margin-top:22px;padding:15px;border-radius:10px;background:#eef5fc;display:none;line-height:1.8}
+footer{text-align:center;color:#778;margin:35px 0}
 </style>
 </head>
 <body>
 <header>
-<h1>MIHOUB TRANSPORT 🚌</h1>
+<h1>MIHOUB TRANSPORT</h1>
 <p>منصتك لاكتشاف رحلات النقل بين المدن التونسية</p>
 </header>
 
@@ -35,77 +33,63 @@ footer{text-align:center;padding:20px;color:#64748b}
 <div class="card">
 <h2>ابحث عن رحلتك</h2>
 
-<label>مدينة الانطلاق</label>
+<label for="from">مدينة الانطلاق</label>
 <select id="from">
 <option value="">اختر مدينة الانطلاق</option>
-<option>تونس</option>
-<option>صفاقس</option>
-<option>سوسة</option>
-<option>قابس</option>
-<option>القيروان</option>
-<option>مدنين</option>
 </select>
 
-<label>مدينة الوصول</label>
+<label for="to">مدينة الوصول</label>
 <select id="to">
 <option value="">اختر مدينة الوصول</option>
-<option>تونس</option>
-<option>صفاقس</option>
-<option>سوسة</option>
-<option>قابس</option>
-<option>القيروان</option>
-<option>مدنين</option>
 </select>
 
 <button onclick="searchTrips()">ابحث عن الرحلات</button>
-<div id="results"></div>
+
+<div id="result" aria-live="polite"></div>
 </div>
+<footer>MIHOUB TRANSPORT © 2026</footer>
 </main>
 
-<footer>
-MIHOUB TRANSPORT © 2026
-</footer>
-
 <script>
-// مواعيد تجريبية فقط، تُستبدل بالمواعيد الرسمية
-const trips = [
-{from:"تونس",to:"صفاقس",time:"08:00"},
-{from:"صفاقس",to:"تونس",time:"09:00"},
-{from:"سوسة",to:"تونس",time:"10:00"},
-{from:"قابس",to:"صفاقس",time:"11:00"},
-{from:"القيروان",to:"سوسة",time:"12:00"}
+const cities = [
+"تونس","أريانة","بن عروس","منوبة",
+"نابل","زغوان","بنزرت","باجة",
+"جندوبة","الكاف","سليانة","سوسة",
+"المنستير","المهدية","صفاقس","القيروان",
+"القصرين","سيدي بوزيد","قفصة","توزر",
+"قبلي","قابس","مدنين","تطاوين"
 ];
 
-function searchTrips(){
-const from=document.getElementById("from").value;
-const to=document.getElementById("to").value;
-const results=document.getElementById("results");
+const from = document.getElementById("from");
+const to = document.getElementById("to");
 
-if(!from||!to){
-results.innerHTML="<p>الرجاء اختيار مدينتي الانطلاق والوصول.</p>";
-return;
-}
-if(from===to){
-results.innerHTML="<p>اختر مدينتين مختلفتين.</p>";
-return;
-}
-
-const found=trips.filter(t=>t.from===from&&t.to===to);
-
-if(found.length===0){
-results.innerHTML="<p>لا توجد رحلة مسجلة حالياً لهذا المسار.</p>";
-return;
-}
-
-results.innerHTML="<h3>الرحلات المتاحة (بيانات تجريبية)</h3>";
-found.forEach(t=>{
-results.innerHTML+=`
-<div class="trip">
-<strong>${t.from} ← ${t.to}</strong>
-<p>وقت الانطلاق: ${t.time}</p>
-<small>موعد تجريبي غير مؤكد</small>
-</div>`;
+cities.forEach(city => {
+  from.add(new Option(city, city));
+  to.add(new Option(city, city));
 });
+
+function searchTrips(){
+  const a = from.value;
+  const b = to.value;
+  const result = document.getElementById("result");
+
+  result.style.display = "block";
+
+  if(!a || !b){
+    result.innerHTML = "الرجاء اختيار مدينة الانطلاق والوصول.";
+    return;
+  }
+
+  if(a === b){
+    result.innerHTML = "يرجى اختيار مدينتين مختلفتين.";
+    return;
+  }
+
+  result.innerHTML =
+    "<strong>مسار الرحلة:</strong> " + a + " ← " + b +
+    "<br><br>تم تسجيل طلب البحث بنجاح." +
+    "<br>لا توجد حالياً مواعيد رسمية موثقة لهذا المسار في قاعدة بياناتنا." +
+    "<br><br>نعمل على إضافة مواعيد شركات النقل التونسية.";
 }
 </script>
 </body>
